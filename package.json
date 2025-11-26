@@ -1,0 +1,42 @@
+{
+	"name": "vs-code-overlord",
+	"displayName": "VS Code Overlord",
+	"description": "Essential VS Code Overlord Toolbox",
+	"version": "0.0.1",
+	"repository": "https://github.com/overlord/vs-code-overlord.git",
+	"engines": {
+		"vscode": "^1.60.0"
+	},
+	"main": "./overlord_extension.js",
+	"activationEvents": [],
+	"contributes": {
+		"commands": [
+			{
+				"command": "vs-code-overlord.insertText",
+				"title": "Insert Text At Cursors",
+				"args": [
+					{ "name": "text", "default": "" }
+				]
+			}
+		],
+		"keybindings": [
+			{
+				"key": "ctrl+shift+-",
+				"command": "vs-code-overlord.insertText",
+				"title": "Insert Middle Separator",
+				"args": { "text": "------------------------------" },
+				"when": "editorTextFocus"
+			},
+			{
+				"key": "ctrl+shift+=",
+				"command": "vs-code-overlord.insertText",
+				"title": "Insert Long Separator",
+				"args": { "text": "----------------------------------!---------------------------------------------" },
+				"when": "editorTextFocus"
+			}
+		]
+	},
+	"devDependencies": {
+		"vscode": "^1.60.0"
+	}
+}
